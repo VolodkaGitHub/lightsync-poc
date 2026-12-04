@@ -71,13 +71,16 @@ pnpm --filter @lightsync/web test:e2e       # Playwright: телефон і де
 
 ## Розгортання (Railway)
 
-Шість сервісів з одного репозиторію + PostgreSQL. Мікросервіси збираються з `services/Dockerfile` (змінна `SERVICE`), вебзастосунок з `apps/web/Dockerfile`. Сервіси спілкуються приватною мережею Railway (`*.railway.internal`), назовні відкритий лише вебзастосунок.
+Живе посилання: **https://web-production-922d54f1.up.railway.app** (сторінка фасилітатора: `/research`).
 
-| Сервіс | Змінні |
+Мікросервіси збираються з `services/Dockerfile` (змінна `SERVICE`), вебзастосунок з `apps/web/Dockerfile`. Сервіси спілкуються приватною мережею Railway (`*.railway.internal`), назовні відкритий лише вебзастосунок. Безкоштовний план Railway дозволяє 5 сервісів у проєкті, тому outage, schedule і planner ділять один контейнер `core-services`, але працюють як окремі процеси на власних TCP-портах (`scripts/run-services.mjs`). Локально й у `docker-compose.yml` кожен мікросервіс має окремий контейнер.
+
+| Railway-сервіс | Змінні |
 | --- | --- |
-| outage-service, schedule-service, planner-service | `SERVICE`, `TCP_HOST=::`, `TCP_PORT` |
-| research-service | те саме + `DATABASE_URL=${{Postgres.DATABASE_URL}}` |
-| gateway | `SERVICE=gateway`, `HOST=::`, `PORT=4000`, `<NAME>_HOST=<name>-service.railway.internal`, `<NAME>_PORT` |
-| web | `GATEWAY_URL=http://gateway.railway.internal:4000`, `NEXT_PUBLIC_REPO_URL` |
+| core-services | `SERVICE=outage-service,schedule-service,planner-service`, `TCP_HOST=::` (порти 4101-4103) |
+| research-service | `SERVICE=research-service`, `TCP_HOST=::`, `TCP_PORT=4104`, `DATABASE_URL=${{Postgres.DATABASE_URL}}` |
+| gateway | `SERVICE=gateway`, `HOST=::`, `PORT=4000`, `OUTAGE_HOST`/`SCHEDULE_HOST`/`PLANNER_HOST=core-services.railway.internal`, `RESEARCH_HOST=research-service.railway.internal`, порти |
+| web | `GATEWAY_URL=http://gateway.railway.internal:4000`, `NEXT_PUBLIC_REPO_URL`, `PORT=3000` |
+| Postgres | плагін Railway |
 
 Усі дані (адреси, черги, графіки, розклад, точки) демонстраційні й не відображають реальних графіків обленерго.
