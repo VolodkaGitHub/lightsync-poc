@@ -17,7 +17,7 @@ const EXAMPLES = ["Шевченка 120", "Наукова 7", "Сихівськ�
 function StepHeader({ step, title, hint }: { step: number; title: string; hint: string }) {
   return (
     <div className="space-y-1">
-      <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Крок {step} з 2</p>
+      <p className="text-sm font-medium text-muted-foreground">Крок {step} із 2</p>
       <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
       <p className="text-sm text-muted-foreground">{hint}</p>
     </div>
