@@ -14,7 +14,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LightSync · POC",
+  title: "LightSync",
   description:
     "Персональний сигнал про відключення світла для студентів: LightSync зіставляє графік відключень із розкладом пар і заздалегідь дає план дій.",
   applicationName: "LightSync",

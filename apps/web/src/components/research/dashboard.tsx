@@ -161,7 +161,7 @@ export function ResearchDashboard() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-xl font-semibold tracking-tight">Тестування POC з користувачами</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Тестування з користувачами</h1>
         <p className="text-sm text-muted-foreground">
           Сторінка для фасилітатора: створіть сесію, дайте учаснику посилання, спостерігайте без підказок і заповніть журнал.
         </p>

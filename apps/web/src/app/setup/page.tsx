@@ -64,7 +64,7 @@ export default function SetupPage() {
         <Card>
           <CardHeader>
             <CardTitle>Демонстрація</CardTitle>
-            <CardDescription>Для показу POC: додати симульовану повітряну тривогу 11:40-12:25.</CardDescription>
+            <CardDescription>Для показу: додати симульовану повітряну тривогу 11:40-12:25.</CardDescription>
           </CardHeader>
           <CardContent className="flex items-center justify-between gap-3">
             <Label htmlFor="simulate-alert">Симулювати тривогу</Label>

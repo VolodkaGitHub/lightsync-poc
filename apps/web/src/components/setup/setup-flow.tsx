@@ -211,7 +211,7 @@ export function GroupStep({ onSelect, onBack }: { onSelect: (group: StudyGroup) 
           Показати мій день
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground">Розклад у POC зразковий, а не офіційний розклад групи.</p>
+      <p className="text-xs text-muted-foreground">Розклад зразковий, а не офіційний розклад групи.</p>
     </div>
   );
 }

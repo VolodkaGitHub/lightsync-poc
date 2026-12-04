@@ -11,7 +11,7 @@ const NAV = [
   { href: "/", label: "Мій день", icon: CalendarClockIcon },
   { href: "/points", label: "Точки", icon: MapPinIcon },
   { href: "/setup", label: "Профіль", icon: UserRoundIcon },
-  { href: "/about", label: "Про POC", icon: InfoIcon },
+  { href: "/about", label: "Про сервіс", icon: InfoIcon },
 ] as const;
 
 function isActive(pathname: string, href: string) {

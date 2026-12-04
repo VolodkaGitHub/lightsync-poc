@@ -152,7 +152,7 @@ export class ResearchController {
 
   @Get('export.csv')
   @Header('Content-Type', 'text/csv; charset=utf-8')
-  @Header('Content-Disposition', 'attachment; filename="lightsync-poc-sessions.csv"')
+  @Header('Content-Disposition', 'attachment; filename="lightsync-sessions.csv"')
   async exportCsv(): Promise<string> {
     return sessionsToCsv(await rpc<SessionView[]>(this.research, PATTERNS.research.list, {}));
   }

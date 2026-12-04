@@ -42,7 +42,7 @@ export class OutageService {
     return {
       date,
       city: 'Львів',
-      source: 'Демонстраційний графік погодинних відключень (зразкові дані POC)',
+      source: 'Демонстраційний графік погодинних відключень (зразкові дані)',
       publishedAt: `${addDays(date, -1)}T20:00:00+02:00`,
       windows: QUEUE_IDS.flatMap((queue) => outageWindows(queue, date)),
     };

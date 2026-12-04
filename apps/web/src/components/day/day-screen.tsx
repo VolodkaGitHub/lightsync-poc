@@ -195,7 +195,7 @@ export function DayScreen({ profile }: { profile: Profile }) {
       </Section>
 
       <p className="text-center text-xs text-muted-foreground">
-        Графік відключень, розклад і точки на мапі в POC демонстраційні.{" "}
+        Графік відключень, розклад і точки на мапі в цій версії демонстраційні.{" "}
         <Link href="/about" className="underline underline-offset-4">
           Що це означає
         </Link>

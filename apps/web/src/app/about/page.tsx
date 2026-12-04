@@ -4,7 +4,7 @@ import { AppShell } from "@/components/app-shell";
 import { HealthStatus } from "@/components/health-status";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata: Metadata = { title: "Про POC · LightSync" };
+export const metadata: Metadata = { title: "Про сервіс · LightSync" };
 
 const IN_SCOPE = [
   "Адреса → черга відключень (демо-адреси Львова)",
@@ -17,7 +17,7 @@ const IN_SCOPE = [
 ];
 
 const OUT_OF_SCOPE = [
-  "Реальні графіки обленерго та API тривог (у POC зразкові дані)",
+  "Реальні графіки обленерго та API тривог (тут зразкові дані)",
   "Справжні push-сповіщення й Telegram-бот (показано вигляд сповіщення)",
   "Імпорт із Google Calendar чи розкладу університету",
   "Акаунти, оплата, тарифи Plus, Teams і Campus",
@@ -30,7 +30,7 @@ export default function AboutPage() {
     <AppShell>
       <article className="space-y-5">
         <header className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">LightSync · Proof of Concept</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Про LightSync</h1>
           <p className="text-muted-foreground">
             Перевіряємо, чи розуміють студенти персональний сигнал «графік відключень × мій розклад» і чи можуть заздалегідь діяти за ним.
           </p>
@@ -65,7 +65,7 @@ export default function AboutPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Що входить у POC</CardTitle>
+              <CardTitle>Що вміє ця версія</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -77,7 +77,7 @@ export default function AboutPage() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Свідомо поза межами</CardTitle>
+              <CardTitle>Чого поки немає</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
