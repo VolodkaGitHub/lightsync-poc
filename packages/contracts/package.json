@@ -1,0 +1,25 @@
+{
+  "name": "@lightsync/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Спільні типи, шаблони повідомлень і утиліти часу для сервісів LightSync",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "jest",
+    "test:cov": "jest --coverage"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.13.0",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.15.0",
+    "jest": "^30.0.0",
+    "typescript": "~5.9.3"
+  }
+}

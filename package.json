@@ -1,0 +1,19 @@
+{
+  "name": "lightsync-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LightSync POC: персональний сигнал про відключення світла для студентів (Next.js + NestJS-мікросервіси)",
+  "license": "MIT",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:backend": "pnpm --filter @lightsync/contracts --filter \"./services/*\" build",
+    "test": "pnpm -r test",
+    "test:cov": "pnpm -r test:cov",
+    "typecheck": "pnpm --filter @lightsync/contracts build && pnpm -r typecheck",
+    "e2e": "pnpm --filter @lightsync/web test:e2e",
+    "start": "node scripts/run-all.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

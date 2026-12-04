@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+  - services/*
+  - apps/*
+
+# pnpm 11: which dependencies may run install scripts.
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  '@parcel/watcher': false
+  '@nestjs/core': false

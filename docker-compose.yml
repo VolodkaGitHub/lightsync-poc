@@ -1,0 +1,70 @@
+# Every microservice in its own container, like in production.
+#   docker compose up --build   ->   http://localhost:3000
+x-service: &service
+  build:
+    context: .
+    dockerfile: services/Dockerfile
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lightsync
+      POSTGRES_PASSWORD: lightsync
+      POSTGRES_DB: lightsync
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lightsync"]
+      interval: 3s
+      retries: 20
+
+  outage-service:
+    <<: *service
+    build: { context: ., dockerfile: services/Dockerfile, args: { SERVICE: outage-service } }
+    environment: { TCP_HOST: 0.0.0.0, TCP_PORT: "4101" }
+
+  schedule-service:
+    <<: *service
+    build: { context: ., dockerfile: services/Dockerfile, args: { SERVICE: schedule-service } }
+    environment: { TCP_HOST: 0.0.0.0, TCP_PORT: "4102" }
+
+  planner-service:
+    <<: *service
+    build: { context: ., dockerfile: services/Dockerfile, args: { SERVICE: planner-service } }
+    environment: { TCP_HOST: 0.0.0.0, TCP_PORT: "4103" }
+
+  research-service:
+    <<: *service
+    build: { context: ., dockerfile: services/Dockerfile, args: { SERVICE: research-service } }
+    environment:
+      TCP_HOST: 0.0.0.0
+      TCP_PORT: "4104"
+      DATABASE_URL: postgres://lightsync:lightsync@postgres:5432/lightsync
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  gateway:
+    <<: *service
+    build: { context: ., dockerfile: services/Dockerfile, args: { SERVICE: gateway } }
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4000"
+      OUTAGE_HOST: outage-service
+      SCHEDULE_HOST: schedule-service
+      PLANNER_HOST: planner-service
+      RESEARCH_HOST: research-service
+    depends_on: [outage-service, schedule-service, planner-service, research-service]
+    ports: ["4000:4000"]
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    environment:
+      GATEWAY_URL: http://gateway:4000
+    depends_on: [gateway]
+    ports: ["3000:3000"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:

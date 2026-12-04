@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@lightsync/outage-service": ["../outage-service/src"],
+      "@lightsync/schedule-service": ["../schedule-service/src"],
+      "@lightsync/planner-service": ["../planner-service/src"],
+      "@lightsync/research-service": ["../research-service/src"]
+    }
+  },
+  "include": ["src", "test"]
+}
