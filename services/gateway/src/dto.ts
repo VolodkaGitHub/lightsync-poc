@@ -1,4 +1,4 @@
-import { IsArray, IsBoolean, IsIn, IsObject, IsOptional, IsString, Length, Matches, MaxLength } from 'class-validator';
+import { IsArray, IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, Length, Matches, Max, MaxLength, Min } from 'class-validator';
 import type { ClassFormat, CreateSessionBody, PlanRequestBody, ResearchScenario } from '@lightsync/contracts';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -70,6 +70,14 @@ export class ObservationDto {
   @IsOptional() @IsString() @MaxLength(2000) quote?: string;
   @IsOptional() @IsString() @MaxLength(2000) usability?: string;
   @IsOptional() @IsString() @MaxLength(2000) notes?: string;
+}
+
+export class AnswersDto {
+  @IsOptional() @IsString() @MaxLength(500) affectedClass?: string;
+  @IsOptional() @IsString() @MaxLength(500) outageTime?: string;
+  @IsOptional() @IsString() @MaxLength(500) action?: string;
+  @IsOptional() @IsString() @MaxLength(500) difficulties?: string;
+  @IsOptional() @IsInt() @Min(1) @Max(5) usefulness?: number | null;
 }
 
 export class ExcludeDto {

@@ -32,6 +32,7 @@ describeDb('PgSessionRepository (PostgreSQL)', () => {
       finishedAt: null,
       events: [],
       observation: { ...EMPTY_OBSERVATION },
+      answers: null,
     };
     await repo.insert(session);
     await Promise.all([

@@ -16,7 +16,7 @@ import type {
   WeekDaySummary,
 } from '@lightsync/contracts';
 import { sessionsToCsv } from './csv';
-import { CreateSessionDto, EventsDto, ExcludeDto, ObservationDto, PlanRequestDto, WeekRequestDto } from './dto';
+import { AnswersDto, CreateSessionDto, EventsDto, ExcludeDto, ObservationDto, PlanRequestDto, WeekRequestDto } from './dto';
 import { defaultPlanDate, PlanOrchestrator } from './plan.orchestrator';
 import { CLIENTS, rpc } from './rpc';
 
@@ -170,6 +170,11 @@ export class ResearchController {
   @Patch('sessions/:id/observation')
   observe(@Param('id') id: string, @Body() body: ObservationDto): Promise<SessionView> {
     return rpc(this.research, PATTERNS.research.observe, { id, observation: body });
+  }
+
+  @Post('sessions/:id/answers')
+  answers(@Param('id') id: string, @Body() body: AnswersDto): Promise<SessionView> {
+    return rpc(this.research, PATTERNS.research.answer, { id, answers: body });
   }
 
   @Post('sessions/:id/finish')

@@ -1,6 +1,7 @@
 import { EMPTY_OBSERVATION, RESEARCH_EVENT_TYPES } from '@lightsync/contracts';
 import type {
   Observation,
+  ParticipantAnswers,
   ResearchEvent,
   ResearchEventType,
   ResearchSession,
@@ -55,7 +56,33 @@ export function evaluateSuccess(o: Observation): boolean | null {
 }
 
 export function toView(session: ResearchSession): SessionView {
-  return { ...session, metrics: computeMetrics(session), success: evaluateSuccess(session.observation) };
+  // Sessions stored before answers existed have no such field.
+  return { ...session, answers: session.answers ?? null, metrics: computeMetrics(session), success: evaluateSuccess(session.observation) };
+}
+
+const MAX_ANSWER = 500;
+
+export function sanitizeAnswers(input: unknown, now: Date = new Date()): ParticipantAnswers {
+  if (!input || typeof input !== 'object') throw new ResearchError(400, 'Порожні відповіді');
+  const a = input as Record<string, unknown>;
+  const text = (key: string) => {
+    const value = a[key];
+    if (value === undefined || value === null) return '';
+    if (typeof value !== 'string') throw new ResearchError(400, `Поле ${key} має бути текстом`);
+    return value.trim().slice(0, MAX_ANSWER);
+  };
+  const answers = {
+    affectedClass: text('affectedClass'),
+    outageTime: text('outageTime'),
+    action: text('action'),
+    difficulties: text('difficulties'),
+  };
+  if (!answers.affectedClass && !answers.outageTime && !answers.action) throw new ResearchError(400, 'Дайте відповідь хоча б на одне питання');
+  const u = a.usefulness;
+  if (u !== undefined && u !== null && !(Number.isInteger(u) && (u as number) >= 1 && (u as number) <= 5)) {
+    throw new ResearchError(400, 'Оцінка корисності має бути від 1 до 5');
+  }
+  return { ...answers, usefulness: typeof u === 'number' ? u : null, submittedAt: now.toISOString() };
 }
 
 function median(values: number[]): number | null {

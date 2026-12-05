@@ -48,6 +48,11 @@ export class ResearchController {
     return guard(() => this.research.observe(payload?.id, payload?.observation));
   }
 
+  @MessagePattern(PATTERNS.research.answer)
+  answer(@Payload() payload: { id: string; answers: unknown }): Promise<SessionView> {
+    return guard(() => this.research.answer(payload?.id, payload?.answers));
+  }
+
   @MessagePattern(PATTERNS.research.finish)
   finish(@Payload() payload: { id: string }): Promise<SessionView> {
     return guard(() => this.research.finish(payload?.id));

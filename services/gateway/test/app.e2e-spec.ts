@@ -174,6 +174,22 @@ describe('Gateway + microservices (e2e)', () => {
     expect((await request(server).get(`/api/research/sessions/${created.id}`).expect(200)).body.excluded).toBe(true);
   });
 
+  it('accepts participant answers in an unmoderated test', async () => {
+    const server = app.getHttpServer();
+    const s = (await request(server).post('/api/research/sessions').send({ participant: 'Учасник 2' }).expect(201)).body as SessionView;
+    const res = await request(server)
+      .post(`/api/research/sessions/${s.id}/answers`)
+      .send({ affectedClass: 'Лабораторна о 10:05', outageTime: '10:00-14:00', action: 'Зарядити ноутбук до 9:30', difficulties: '', usefulness: 5 })
+      .expect(201);
+    const answered = res.body as SessionView;
+    expect(answered).toMatchObject({ status: 'finished', answers: { affectedClass: 'Лабораторна о 10:05', usefulness: 5 } });
+    expect(answered.observation.neededHelp).toBe(false);
+    await request(server).post(`/api/research/sessions/${s.id}/answers`).send({ action: 'так', usefulness: 9 }).expect(400);
+    await request(server).post(`/api/research/sessions/${s.id}/answers`).send({ difficulties: 'лише труднощі' }).expect(400);
+    const csv = await request(server).get('/api/research/export.csv').expect(200);
+    expect(csv.text).toContain('Зарядити ноутбук до 9:30');
+  });
+
   it('rejects bad research input', async () => {
     const server = app.getHttpServer();
     await request(server).post('/api/research/sessions').send({ participant: '' }).expect(400);

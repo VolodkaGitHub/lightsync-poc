@@ -24,6 +24,7 @@ export const PATTERNS = {
     get: 'research.sessions.get',
     appendEvents: 'research.events.append',
     observe: 'research.sessions.observe',
+    answer: 'research.sessions.answer',
     finish: 'research.sessions.finish',
     exclude: 'research.sessions.exclude',
     summary: 'research.summary',

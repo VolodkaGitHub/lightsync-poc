@@ -9,6 +9,7 @@ import {
   MAX_EVENTS_PER_SESSION,
   mergeObservation,
   ResearchError,
+  sanitizeAnswers,
   sanitizeEvents,
   summarize,
   toView,
@@ -42,6 +43,7 @@ export class ResearchService {
       finishedAt: null,
       events: [],
       observation: { ...EMPTY_OBSERVATION },
+      answers: null,
     };
     await this.repo.insert(session);
     return toView(session);
@@ -68,6 +70,21 @@ export class ResearchService {
   async observe(id: string, patch: unknown): Promise<SessionView> {
     const session = await this.require(id);
     session.observation = mergeObservation(session.observation, patch);
+    await this.repo.save(session);
+    return toView(session);
+  }
+
+  /** The participant's own answers at the end of an unmoderated test; this also finishes the session. */
+  async answer(id: string, body: unknown, now: Date = new Date()): Promise<SessionView> {
+    const answers = sanitizeAnswers(body, now);
+    const session = await this.require(id);
+    session.answers = answers;
+    if (session.status !== 'finished') {
+      session.status = 'finished';
+      session.finishedAt = now.toISOString();
+    }
+    // Nobody can give hints in an unmoderated test.
+    if (session.observation.neededHelp === null) session.observation = { ...session.observation, neededHelp: false };
     await this.repo.save(session);
     return toView(session);
   }

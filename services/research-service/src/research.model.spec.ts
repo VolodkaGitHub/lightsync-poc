@@ -6,8 +6,10 @@ import {
   evaluateSuccess,
   mergeObservation,
   ResearchError,
+  sanitizeAnswers,
   sanitizeEvents,
   summarize,
+  toView,
 } from './research.model';
 
 const T0 = '2026-12-05T09:00:00.000Z';
@@ -36,6 +38,7 @@ function session(id: string, observation: Partial<Observation> = {}, extra: Part
       { type: 'task_finished', at: at(120) },
     ],
     observation: { ...EMPTY_OBSERVATION, ...observation },
+    answers: null,
     ...extra,
   };
 }
@@ -113,6 +116,36 @@ describe('sanitizeEvents', () => {
     expect(() => sanitizeEvents([{ type: 'plan_viewed', at: 'yesterday' }])).toThrow('Некоректний час');
     expect(() => sanitizeEvents('nope')).toThrow('масивом');
     expect(() => sanitizeEvents(Array.from({ length: 201 }, () => ({ type: 'plan_viewed', at: T0 })))).toThrow('Забагато');
+  });
+});
+
+describe('sanitizeAnswers', () => {
+  const now = new Date('2026-12-05T10:00:00Z');
+
+  it('trims texts, keeps the rating and stamps the time', () => {
+    expect(sanitizeAnswers({ affectedClass: '  лаба о 10:05 ', action: 'зарядити ноут до 9:30', usefulness: 5 }, now)).toEqual({
+      affectedClass: 'лаба о 10:05',
+      outageTime: '',
+      action: 'зарядити ноут до 9:30',
+      difficulties: '',
+      usefulness: 5,
+      submittedAt: '2026-12-05T10:00:00.000Z',
+    });
+    expect(sanitizeAnswers({ outageTime: 'x'.repeat(600) }, now).outageTime).toHaveLength(500);
+  });
+
+  it('rejects empty answers, wrong types and ratings outside 1-5', () => {
+    expect(() => sanitizeAnswers({ difficulties: 'нічого' }, now)).toThrow('хоча б на одне');
+    expect(() => sanitizeAnswers(null, now)).toThrow('Порожні');
+    expect(() => sanitizeAnswers({ action: 5 }, now)).toThrow('текстом');
+    expect(() => sanitizeAnswers({ action: 'так', usefulness: 7 }, now)).toThrow('від 1 до 5');
+    expect(() => sanitizeAnswers({ action: 'так', usefulness: 2.5 }, now)).toThrow('від 1 до 5');
+  });
+
+  it('normalizes sessions stored before answers existed', () => {
+    const old = session('old') as Partial<ResearchSession>;
+    delete old.answers;
+    expect(toView(old as ResearchSession).answers).toBeNull();
   });
 });
 

@@ -269,6 +269,19 @@ export const EMPTY_OBSERVATION: Observation = {
   notes: '',
 };
 
+/** What the participant answers in the app at the end of an unmoderated test. */
+export interface ParticipantAnswers {
+  affectedClass: string;
+  outageTime: string;
+  action: string;
+  difficulties: string;
+  /** "How useful would such a signal be?" 1-5, or null when skipped. */
+  usefulness: number | null;
+  submittedAt: string;
+}
+
+export type AnswersBody = Omit<ParticipantAnswers, 'submittedAt'>;
+
 export interface ResearchSession {
   id: string;
   participant: string;
@@ -280,6 +293,7 @@ export interface ResearchSession {
   finishedAt: string | null;
   events: ResearchEvent[];
   observation: Observation;
+  answers: ParticipantAnswers | null;
 }
 
 export interface SessionMetrics {

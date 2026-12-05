@@ -43,6 +43,21 @@ describe('ResearchService', () => {
     expect(await service.list()).toHaveLength(1);
   });
 
+  it('stores participant answers from an unmoderated test and finishes the session', async () => {
+    const s = await service.create({ participant: 'Учасник 3' }, NOW);
+    const answered = await service.answer(
+      s.id,
+      { affectedClass: 'лабораторна о 10:05', outageTime: '10-14', action: 'заряджу ноутбук до 9:30', usefulness: 4 },
+      new Date('2026-12-05T09:07:00Z'),
+    );
+    expect(answered).toMatchObject({ status: 'finished', finishedAt: '2026-12-05T09:07:00.000Z' });
+    expect(answered.answers).toMatchObject({ affectedClass: 'лабораторна о 10:05', usefulness: 4 });
+    expect(answered.observation.neededHelp).toBe(false);
+    expect(answered.success).toBeNull();
+    await expect(service.answer(s.id, {})).rejects.toMatchObject({ status: 400 });
+    expect((await controller.answer({ id: s.id, answers: { action: 'так' } })).answers?.action).toBe('так');
+  });
+
   it('excludes pilot runs from the summary', async () => {
     const pilot = await service.create({ participant: 'Пілот' }, NOW);
     await service.observe(pilot.id, { identifiedClass: true, namedAction: true, neededHelp: false });
