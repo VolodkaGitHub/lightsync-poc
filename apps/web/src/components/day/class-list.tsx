@@ -3,6 +3,7 @@
 import { Building2Icon, HouseIcon, SirenIcon, TriangleAlertIcon, ZapIcon } from "lucide-react";
 import type { ClassSession, Conflict } from "@lightsync/contracts";
 import { Badge } from "@/components/ui/badge";
+import { NoBreakTimes } from "@/components/no-break-times";
 import { Button } from "@/components/ui/button";
 import { classKindLabel, SEVERITY_LABEL } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -12,7 +13,9 @@ function ConflictNote({ conflict }: { conflict: Conflict }) {
   return (
     <p className="flex items-start gap-2 text-sm">
       <Icon className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
-      <span>{conflict.headline}</span>
+      <span>
+        <NoBreakTimes text={conflict.headline} />
+      </span>
     </p>
   );
 }
@@ -46,20 +49,11 @@ export function ClassList({
             data-testid="class-item"
             data-at-risk={worst ? "true" : "false"}
           >
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono text-sm text-muted-foreground">
-                  {c.start}-{c.end} · {c.pair} пара
-                </p>
-                <p className="mt-0.5 font-medium leading-snug">{c.title}</p>
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                  <span>{classKindLabel(c.kind)}</span>
-                  <span className="flex items-center gap-1">
-                    {online ? <HouseIcon className="size-3.5" aria-hidden /> : <Building2Icon className="size-3.5" aria-hidden />}
-                    {online ? "онлайн, з дому" : `у корпусі${c.room ? `, ауд. ${c.room}` : ""}`}
-                  </span>
-                </p>
-              </div>
+            {/* The badge shares only the time row, so the title and details get the full card width. */}
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-mono text-sm whitespace-nowrap text-muted-foreground">
+                {c.start}-{c.end} · {c.pair} пара
+              </p>
               {worst ? (
                 <Badge variant="destructive" className="shrink-0">
                   <TriangleAlertIcon aria-hidden />
@@ -71,6 +65,14 @@ export function ClassList({
                 </Badge>
               )}
             </div>
+            <p className="mt-0.5 font-medium leading-snug">{c.title}</p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+              <span>{classKindLabel(c.kind)}</span>
+              <span className="flex items-center gap-1">
+                {online ? <HouseIcon className="size-3.5" aria-hidden /> : <Building2Icon className="size-3.5" aria-hidden />}
+                {online ? "онлайн, з дому" : `у корпусі${c.room ? `, ауд. ${c.room}` : ""}`}
+              </span>
+            </p>
             {worst ? (
               <div className="mt-3 space-y-2 border-t pt-3">
                 {own.map((x) => (

@@ -1,5 +1,6 @@
 import { BellRingIcon, CircleCheckIcon, ZapIcon } from "lucide-react";
 import type { SignalPreview } from "@lightsync/contracts";
+import { NoBreakTimes } from "@/components/no-break-times";
 import { cn } from "@/lib/utils";
 
 export function signalTimeLabel(signal: SignalPreview): string {
@@ -36,7 +37,7 @@ export function SignalCard({ signal, className }: { signal: SignalPreview | null
         </div>
         <p className="mt-2 text-base font-semibold">{signal.title}</p>
         <p className="mt-1 text-[15px] leading-snug" data-testid="signal-body">
-          {signal.body}
+          <NoBreakTimes text={signal.body} />
         </p>
       </div>
       <p className="flex items-center gap-1.5 px-1 text-xs text-muted-foreground">

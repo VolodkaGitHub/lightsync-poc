@@ -5,6 +5,7 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/research";
+import { NoBreakTimes } from "@/components/no-break-times";
 
 export function TeacherMessage({ template }: { template: string }) {
   const [open, setOpen] = useState(false);
@@ -32,7 +33,7 @@ export function TeacherMessage({ template }: { template: string }) {
   return (
     <div className="mt-2 space-y-2 rounded-lg bg-muted p-3">
       <p className="text-sm leading-relaxed" data-testid="teacher-message">
-        {template}
+        <NoBreakTimes text={template} />
       </p>
       <Button size="sm" variant="outline" onClick={copy}>
         {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}

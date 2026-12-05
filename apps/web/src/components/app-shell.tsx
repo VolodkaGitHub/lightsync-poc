@@ -45,7 +45,8 @@ export function AppShell({ children, wide = false }: { children: React.ReactNode
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur supports-backdrop-filter:bg-background/70">
+      {/* Solid background: on a phone a translucent header shows blurred colour blobs of the content scrolling under it. */}
+      <header className="sticky top-0 z-30 border-b bg-background">
         <div className={cn("mx-auto flex h-14 items-center justify-between gap-3 px-4", wide ? "max-w-6xl" : "max-w-3xl")}>
           <Logo />
           <nav className="hidden items-center gap-1 md:flex" aria-label="Головна навігація">
@@ -86,7 +87,7 @@ export function AppShell({ children, wide = false }: { children: React.ReactNode
       <main className={cn("mx-auto w-full flex-1 px-4 pt-4 pb-28 md:pb-12", wide ? "max-w-6xl" : "max-w-3xl")}>{children}</main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label="Нижня навігація"
       >
         <ul className="mx-auto grid max-w-md grid-cols-4">

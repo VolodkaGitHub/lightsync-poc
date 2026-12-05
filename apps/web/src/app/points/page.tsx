@@ -69,31 +69,35 @@ export default function PointsPage() {
                 <button type="button" onClick={() => select(p.id)} className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand/25" aria-label={`Показати ${p.name} на мапі`}>
                   <PlugZapIcon className="size-4.5" aria-hidden />
                 </button>
+                {/* Distance shares only the name row; details, amenities and the route use the full width. */}
                 <div className="min-w-0 flex-1">
-                  <button type="button" className="text-left font-medium hover:underline" onClick={() => select(p.id)}>
-                    {p.name}
-                  </button>
-                  <p className="text-xs text-muted-foreground">
-                    {pointTypeLabel(p.type)} · {p.address} · {p.opens}-{p.closes}
+                  <div className="flex items-start justify-between gap-2">
+                    <button type="button" className="min-w-0 text-left font-medium leading-snug hover:underline" onClick={() => select(p.id)}>
+                      {p.name}
+                    </button>
+                    <span className="shrink-0 text-sm font-medium tabular-nums">{p.distanceKm} км</span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {pointTypeLabel(p.type)} · {p.address} ·{" "}
+                    <span className="whitespace-nowrap">
+                      {p.opens}-{p.closes}
+                    </span>
                   </p>
-                  <div className="mt-1.5 flex flex-wrap gap-1">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1">
                     {p.amenities.map((a) => (
                       <Badge key={a} variant="secondary">
                         {a}
                       </Badge>
                     ))}
+                    <a
+                      className="ml-auto inline-flex items-center gap-1 text-xs text-primary underline-offset-4 hover:underline"
+                      href={`https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${home.lat}%2C${home.lng}%3B${p.lat}%2C${p.lng}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <NavigationIcon className="size-3" aria-hidden /> ~{p.walkMinutes} хв пішки
+                    </a>
                   </div>
-                </div>
-                <div className="shrink-0 text-right text-sm">
-                  <p className="font-medium tabular-nums">{p.distanceKm} км</p>
-                  <a
-                    className="mt-1 inline-flex items-center gap-1 text-xs text-primary underline-offset-4 hover:underline"
-                    href={`https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${home.lat}%2C${home.lng}%3B${p.lat}%2C${p.lng}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <NavigationIcon className="size-3" aria-hidden /> ~{p.walkMinutes} хв
-                  </a>
                 </div>
               </div>
             </li>

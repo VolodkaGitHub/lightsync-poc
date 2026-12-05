@@ -18,6 +18,7 @@ import { dueLabel } from "@/lib/format";
 import { readChecklist, writeChecklist } from "@/lib/profile";
 import { track } from "@/lib/research";
 import { cn } from "@/lib/utils";
+import { NoBreakTimes } from "@/components/no-break-times";
 import { TeacherMessage } from "./teacher-message";
 
 const ICONS: Record<ActionKind, typeof BatteryChargingIcon> = {
@@ -51,7 +52,7 @@ export function ActionChecklist({ date, actions }: { date: string; actions: Plan
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3">
-        <Progress value={percent} className="flex-1" aria-label="Виконання плану" />
+        <Progress value={percent} className="flex-1 [&_[data-slot=progress-track]]:h-1.5 [&_[data-slot=progress-track]]:bg-foreground/12" aria-label="Виконання плану" />
         <span className="shrink-0 text-sm tabular-nums text-muted-foreground" data-testid="plan-progress">
           {completed} з {actions.length}
         </span>
@@ -66,11 +67,19 @@ export function ActionChecklist({ date, actions }: { date: string; actions: Plan
               <div className="flex items-start gap-3">
                 <Checkbox id={inputId} checked={checked} onCheckedChange={(value) => toggle(action.id, value)} className="mt-1" />
                 <div className="min-w-0 flex-1">
+                  {/* The title gets the full width; the deadline opens the detail line instead of taking a column. */}
                   <label htmlFor={inputId} className={cn("flex cursor-pointer items-start gap-2 font-medium leading-snug", checked && "text-muted-foreground line-through")}>
                     <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
-                    <span>{action.title}</span>
+                    <span>
+                      <NoBreakTimes text={action.title} />
+                    </span>
                   </label>
-                  <p className="mt-1 text-sm text-muted-foreground">{action.detail}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    <Badge variant={action.dueDay === "previous" ? "secondary" : "outline"} className="mr-1.5 font-mono text-foreground">
+                      {dueLabel(action)}
+                    </Badge>
+                    <NoBreakTimes text={action.detail} />
+                  </p>
                   {action.pointId ? (
                     <Link
                       href={`/points?focus=${action.pointId}`}
@@ -82,9 +91,6 @@ export function ActionChecklist({ date, actions }: { date: string; actions: Plan
                   ) : null}
                   {action.template ? <TeacherMessage template={action.template} /> : null}
                 </div>
-                <Badge variant={action.dueDay === "previous" ? "secondary" : "outline"} className="shrink-0 font-mono">
-                  {dueLabel(action)}
-                </Badge>
               </div>
             </li>
           );

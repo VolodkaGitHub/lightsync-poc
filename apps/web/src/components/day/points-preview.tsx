@@ -16,13 +16,17 @@ export function PointsPreview({ points }: { points: NearbyPoint[] }) {
               <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand/25 text-brand-foreground dark:text-brand">
                 <PlugZapIcon className="size-4.5" aria-hidden />
               </span>
+              {/* Full names and hours: a phone is too narrow to fit them into one truncated line. */}
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium">{p.name}</span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {pointTypeLabel(p.type)} · {p.distanceKm} км, ~{p.walkMinutes} хв пішки · {p.opens}-{p.closes}
+                <span className="block font-medium leading-snug">{p.name}</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">
+                  {pointTypeLabel(p.type)} · {p.distanceKm} км, ~{p.walkMinutes} хв пішки ·{" "}
+                  <span className="whitespace-nowrap">
+                    {p.opens}-{p.closes}
+                  </span>
                 </span>
               </span>
-              <ChevronRightIcon className="size-4 text-muted-foreground" aria-hidden />
+              <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
             </Link>
           </li>
         ))}
