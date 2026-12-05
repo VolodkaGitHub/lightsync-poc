@@ -186,8 +186,10 @@ export function GroupStep({ onSelect, onBack }: { onSelect: (group: StudyGroup) 
                 setSelected(g.id);
                 track("group_selected", { group: g.id });
               }}
+              // min-w-0: a grid item is at least as wide as its unbroken text, so without it the
+              // one-line campus label pushed the card past a phone screen instead of ending in "...".
               className={cn(
-                "flex items-center gap-3 rounded-xl border bg-card p-3.5 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-w-0 items-center gap-3 rounded-xl border bg-card p-3.5 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                 active ? "border-primary ring-1 ring-primary" : "hover:bg-muted/60",
               )}
             >
@@ -198,7 +200,7 @@ export function GroupStep({ onSelect, onBack }: { onSelect: (group: StudyGroup) 
                   {g.university} · {g.campusLabel}
                 </span>
               </span>
-              {active ? <CheckIcon className="size-5 text-primary" aria-hidden /> : null}
+              {active ? <CheckIcon className="size-5 shrink-0 text-primary" aria-hidden /> : null}
             </button>
           );
         })}
